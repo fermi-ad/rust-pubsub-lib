@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [10.0.2]
+
+### Changed
+- Upgraded `rdkafka` 0.39 → 0.40 (bundled librdkafka 2.12.1 → 2.16.0).
+  - The public `From<rdkafka::error::KafkaError> for PubSubError` impl now targets rdkafka 0.40's `KafkaError`.
+  - Cached Kafka producers no longer use about 1% of a CPU core while idle.
+  - Producer errors are no longer logged twice. `ALL_BROKERS_DOWN` is rate-limited during outages.
+  - Better recovery when broker addresses change, and no auto-commit for partitions that were already lost.
+
 ## [10.0.1]
 
 ### Improvements
